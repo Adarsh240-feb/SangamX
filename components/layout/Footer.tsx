@@ -2,11 +2,20 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { HoverWatermarkText } from "../ui/HoverWatermarkText";
 
 export function Footer() {
   const [time, setTime] = useState<string>("");
+  const pathname = usePathname();
+
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     const updateTime = () => {
@@ -41,7 +50,7 @@ export function Footer() {
           {/* Main Brand Column */}
           <div className="md:col-span-5 flex flex-col justify-between">
             <div>
-              <Link href="/" className="font-display text-3xl font-black tracking-tighter text-white">
+              <Link href="/" onClick={handleHomeClick} className="font-display text-3xl font-black tracking-tighter text-white">
                 SANGAM<span className="text-indigo-500">X</span>
               </Link>
               <p className="mt-4 text-base text-muted max-w-sm leading-relaxed">
@@ -55,7 +64,7 @@ export function Footer() {
             <h4 className="font-bold tracking-widest text-indigo-400 uppercase mb-6">NAVIGATION</h4>
             <ul className="space-y-3 font-medium text-white/70">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">HOME</Link>
+                <Link href="/" onClick={handleHomeClick} className="hover:text-white transition-colors">HOME</Link>
               </li>
               <li>
                 <Link href="/#work" className="hover:text-white transition-colors">SELECTED WORK</Link>

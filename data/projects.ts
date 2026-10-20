@@ -86,7 +86,7 @@ export const PROJECTS: Project[] = [
     ],
     featured: true,
     gridSpan: "small" as const,
-    liveUrl: "https://www.wikiclubtechuit.org/",
+    liveUrl: "https://uit.wikiclubtech.org/",
     stats: [
       { label: "Community Members", value: "500+" },
       { label: "Open Source Projects", value: "25+" }

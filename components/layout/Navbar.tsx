@@ -45,6 +45,13 @@ export function Navbar() {
     }
   }, [mobileMenuOpen]);
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       <header
@@ -58,6 +65,7 @@ export function Navbar() {
           {/* Logo */}
           <Link 
             href="/" 
+            onClick={handleLogoClick}
             className="group flex items-center gap-2 font-display text-xl md:text-2xl font-black tracking-tighter text-white"
             data-cursor="HOME"
           >
