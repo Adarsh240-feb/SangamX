@@ -16,12 +16,12 @@ const DESKTOP_ANCHORS: [number, number][] = [
 ];
 
 const MOBILE_ANCHORS: [number, number][] = [
-  [0.50, 0.18],
-  [0.20, 0.26],
-  [0.80, 0.26],
-  [0.82, 0.74],
-  [0.50, 0.81],
-  [0.18, 0.74],
+  [0.50, 0.17],
+  [0.08, 0.26],
+  [0.92, 0.26],
+  [0.92, 0.74],
+  [0.50, 0.82],
+  [0.08, 0.74],
 ];
 
 // Connection order creating the delicate polygon ring around the center stage
@@ -209,7 +209,7 @@ export function Hero() {
         keep,
         safeTop: small ? 96 : 112,
         safeBottom: small ? 84 : 96,
-        safeSide: small ? 54 : 76,
+        safeSide: small ? 24 : 76,
         markDot,
         markDotR,
       };
