@@ -9,43 +9,59 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        muted: "var(--muted)",
-        surface: "var(--surface)",
+        background: "var(--bg-base)",
+        elevated: "var(--bg-elevated)",
+        surface: "var(--bg-card)",
+        pill: "var(--bg-pill)",
+        foreground: "var(--text-primary)",
+        muted: "var(--text-secondary)",
+        subtle: "var(--text-muted)",
+        cream: "var(--cream)",
+        espresso: "var(--espresso)",
         accent: {
           DEFAULT: "var(--accent)",
-          cyan: "var(--accent-cyan)",
+          hover: "var(--accent-hover)",
+          soft: "var(--accent-soft)",
           glow: "var(--accent-glow)",
         },
-        border: "var(--border)",
+        border: "var(--border-subtle)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Impact", "Arial Narrow", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
+      },
+      borderRadius: {
+        card: "var(--radius-card)",
+        pill: "var(--radius-pill)",
+      },
+      transitionTimingFunction: {
+        expo: "cubic-bezier(0.16, 1, 0.3, 1)",
+        spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        smooth: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       keyframes: {
         "marquee-slow": {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-50%)" },
+          "0%": { transform: "translate3d(0%, 0, 0)" },
+          "100%": { transform: "translate3d(-50%, 0, 0)" },
         },
-        "pulse-glow": {
-          "0%, 100%": { opacity: "0.4", transform: "scale(1)" },
-          "50%": { opacity: "0.8", transform: "scale(1.05)" },
+        "marquee-reverse": {
+          "0%": { transform: "translate3d(-50%, 0, 0)" },
+          "100%": { transform: "translate3d(0%, 0, 0)" },
         },
-        "float": {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
-        }
+        "spin-slow": {
+          "0%": { transform: "rotate(0deg)" },
+          "100%": { transform: "rotate(360deg)" },
+        },
       },
       animation: {
-        marquee: "marquee-slow 35s linear infinite",
-        "pulse-glow": "pulse-glow 6s ease-in-out infinite",
-        float: "float 5s ease-in-out infinite",
+        marquee: "marquee-slow 32s linear infinite",
+        "marquee-reverse": "marquee-reverse 36s linear infinite",
+        "spin-slow": "spin-slow 18s linear infinite",
       },
     },
   },
   plugins: [],
 };
+
 export default config;

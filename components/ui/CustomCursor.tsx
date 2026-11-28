@@ -3,48 +3,46 @@
 import { useEffect, useRef, useCallback } from "react";
 
 export function CustomCursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
   const mousePos = useRef({ x: -100, y: -100 });
   const dotPos = useRef({ x: -100, y: -100 });
   const ringPos = useRef({ x: -100, y: -100 });
   const isHovered = useRef(false);
   const cursorText = useRef("");
-  const textRef = useRef<HTMLDivElement>(null);
   const rafId = useRef<number>(0);
   const isVisible = useRef(false);
 
   const animate = useCallback(() => {
-    // Lerp for smooth following
-    const dotSpeed = 0.25;
-    const ringSpeed = 0.12;
-
-    dotPos.current.x += (mousePos.current.x - dotPos.current.x) * dotSpeed;
-    dotPos.current.y += (mousePos.current.y - dotPos.current.y) * dotSpeed;
-    ringPos.current.x += (mousePos.current.x - ringPos.current.x) * ringSpeed;
-    ringPos.current.y += (mousePos.current.y - ringPos.current.y) * ringSpeed;
+    dotPos.current.x += (mousePos.current.x - dotPos.current.x) * 0.28;
+    dotPos.current.y += (mousePos.current.y - dotPos.current.y) * 0.28;
+    ringPos.current.x += (mousePos.current.x - ringPos.current.x) * 0.14;
+    ringPos.current.y += (mousePos.current.y - ringPos.current.y) * 0.14;
 
     const hovered = isHovered.current;
-    const dotSize = hovered ? 72 : 12;
-    const dotOffset = dotSize / 2;
+    const hasLabel = hovered && cursorText.current.length > 0;
 
-    if (dotRef.current) {
-      dotRef.current.style.transform = `translate3d(${dotPos.current.x - dotOffset}px, ${dotPos.current.y - dotOffset}px, 0)`;
-      dotRef.current.style.width = `${dotSize}px`;
-      dotRef.current.style.height = `${dotSize}px`;
-      dotRef.current.style.opacity = isVisible.current ? "1" : "0";
+    if (pillRef.current) {
+      const size = hasLabel ? 68 : hovered ? 20 : 10;
+      const offset = size / 2;
+      pillRef.current.style.transform = `translate3d(${dotPos.current.x - offset}px, ${dotPos.current.y - offset}px, 0)`;
+      pillRef.current.style.width = `${size}px`;
+      pillRef.current.style.height = `${size}px`;
+      pillRef.current.style.opacity = isVisible.current ? "1" : "0";
+      pillRef.current.style.backgroundColor = hasLabel ? "#e07a2f" : "#fdf6dc";
     }
 
     if (ringRef.current) {
-      const ringScale = hovered ? 1.6 : 1;
-      const ringOpacity = isVisible.current ? (hovered ? 0 : 0.6) : 0;
-      ringRef.current.style.transform = `translate3d(${ringPos.current.x - 20}px, ${ringPos.current.y - 20}px, 0) scale(${ringScale})`;
+      const ringOpacity = isVisible.current ? (hasLabel ? 0 : 0.45) : 0;
+      const ringScale = hovered ? 1.35 : 1;
+      ringRef.current.style.transform = `translate3d(${ringPos.current.x - 18}px, ${ringPos.current.y - 18}px, 0) scale(${ringScale})`;
       ringRef.current.style.opacity = `${ringOpacity}`;
     }
 
     if (textRef.current) {
-      textRef.current.style.opacity = hovered && cursorText.current ? "1" : "0";
-      if (hovered && cursorText.current) {
+      textRef.current.style.opacity = hasLabel ? "1" : "0";
+      if (hasLabel) {
         textRef.current.textContent = cursorText.current;
       }
     }
@@ -53,31 +51,21 @@ export function CustomCursor() {
   }, []);
 
   useEffect(() => {
-    // Check if desktop / pointer device
-    const hasTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    const isSmallScreen = window.innerWidth < 1024;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (hasTouch || isSmallScreen || prefersReducedMotion) {
-      // Hide cursor elements on mobile
-      if (dotRef.current) dotRef.current.style.display = "none";
+    if (!finePointer || window.innerWidth < 1024 || prefersReducedMotion) {
+      if (pillRef.current) pillRef.current.style.display = "none";
       if (ringRef.current) ringRef.current.style.display = "none";
       return;
     }
 
     const onMouseMove = (e: MouseEvent) => {
       mousePos.current = { x: e.clientX, y: e.clientY };
-
-      if (!isVisible.current) {
-        isVisible.current = true;
-        if (dotRef.current) dotRef.current.style.opacity = "1";
-        if (ringRef.current) ringRef.current.style.opacity = "0.6";
-      }
+      if (!isVisible.current) isVisible.current = true;
 
       const target = e.target as HTMLElement | null;
-      if (!target) return;
-
-      const cursorTarget = target.closest("[data-cursor]") as HTMLElement | null;
+      const cursorTarget = target?.closest("[data-cursor]") as HTMLElement | null;
       if (cursorTarget) {
         isHovered.current = true;
         cursorText.current = cursorTarget.getAttribute("data-cursor") || "";
@@ -89,20 +77,15 @@ export function CustomCursor() {
 
     const onMouseLeave = () => {
       isVisible.current = false;
-      if (dotRef.current) dotRef.current.style.opacity = "0";
-      if (ringRef.current) ringRef.current.style.opacity = "0";
     };
 
     const onMouseEnter = () => {
       isVisible.current = true;
-      if (dotRef.current) dotRef.current.style.opacity = "1";
-      if (ringRef.current) ringRef.current.style.opacity = "0.6";
     };
 
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     document.body.addEventListener("mouseleave", onMouseLeave);
     document.body.addEventListener("mouseenter", onMouseEnter);
-
     rafId.current = requestAnimationFrame(animate);
 
     return () => {
@@ -115,38 +98,38 @@ export function CustomCursor() {
 
   return (
     <>
-      {/* Main Cursor Dot */}
       <div
-        ref={dotRef}
-        className="pointer-events-none fixed top-0 left-0 z-50 rounded-full bg-white mix-blend-difference"
+        ref={pillRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 z-50 flex items-center justify-center rounded-full shadow-lg"
         style={{
-          width: 12,
-          height: 12,
+          width: 10,
+          height: 10,
           opacity: 0,
           willChange: "transform",
-          transition: "width 0.2s ease, height 0.2s ease",
+          transition:
+            "width 0.28s cubic-bezier(0.16,1,0.3,1), height 0.28s cubic-bezier(0.16,1,0.3,1), background-color 0.25s ease",
         }}
       >
-        <div
+        <span
           ref={textRef}
-          className="flex h-full w-full items-center justify-center font-mono text-[10px] font-bold tracking-wider text-black uppercase"
+          className="font-sans text-[10px] font-extrabold tracking-wider text-[#120c07] uppercase"
           style={{ opacity: 0, transition: "opacity 0.15s ease" }}
         />
       </div>
 
-      {/* Trailing Ring */}
       <div
         ref={ringRef}
-        className="pointer-events-none fixed top-0 left-0 z-40 rounded-full border border-indigo-400/40"
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 z-40 rounded-full border border-[#fdf6dc]/30"
         style={{
-          width: 40,
-          height: 40,
+          width: 36,
+          height: 36,
           opacity: 0,
           willChange: "transform",
-          transition: "opacity 0.2s ease, transform 0.15s ease",
+          transition: "opacity 0.2s ease, transform 0.22s cubic-bezier(0.16,1,0.3,1)",
         }}
       />
     </>
   );
 }
-

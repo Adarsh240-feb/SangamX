@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -16,22 +16,36 @@ interface RevealProps {
 export function Reveal({
   children,
   width = "100%",
-  delay = 0.05,
-  duration = 0.4,
+  delay = 0.04,
+  duration = 0.55,
   direction = "up",
   scale = false,
   className = "",
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" } as any);
+  const isInView = useInView(ref, { once: true, margin: "-40px" });
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return (
+      <div style={{ width }} className={className}>
+        {children}
+      </div>
+    );
+  }
 
   const getOffset = () => {
     switch (direction) {
-      case "up": return { y: 20, x: 0 };
-      case "down": return { y: -20, x: 0 };
-      case "left": return { x: 20, y: 0 };
-      case "right": return { x: -20, y: 0 };
-      case "none": return { x: 0, y: 0 };
+      case "up":
+        return { y: 24, x: 0 };
+      case "down":
+        return { y: -24, x: 0 };
+      case "left":
+        return { x: 24, y: 0 };
+      case "right":
+        return { x: -24, y: 0 };
+      case "none":
+        return { x: 0, y: 0 };
     }
   };
 
@@ -40,26 +54,21 @@ export function Reveal({
   return (
     <div ref={ref} style={{ width }} className={className}>
       <motion.div
-        variants={{
-          hidden: {
-            opacity: 0,
-            x: offset.x,
-            y: offset.y,
-            scale: scale ? 0.95 : 1,
-          },
-          visible: {
-            opacity: 1,
-            x: 0,
-            y: 0,
-            scale: 1,
-          },
+        initial={{
+          opacity: 0,
+          x: offset.x,
+          y: offset.y,
+          scale: scale ? 0.97 : 1,
         }}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
+        animate={
+          isInView
+            ? { opacity: 1, x: 0, y: 0, scale: 1 }
+            : { opacity: 0, x: offset.x, y: offset.y, scale: scale ? 0.97 : 1 }
+        }
         transition={{
           duration,
           delay,
-          ease: [0.215, 0.61, 0.355, 1],
+          ease: [0.16, 1, 0.3, 1],
         }}
       >
         {children}
