@@ -5,24 +5,25 @@ export interface Project {
   category: string;
   client: string;
   year: string;
+  tagline: string;
   description: string;
-  longDescription: string;
-  challenge: string;
-  approach: string;
   deliverables: string[];
   technologies: string[];
-  image: string;
-  galleryImages: string[];
+  /** Optional path under /public/projects/... (leave undefined to render the engineered editorial preview card) */
+  image?: string;
+  /** Warm visual accent tone for the preview frame */
+  tone?: "amber" | "espresso" | "sand" | "copper";
   featured: boolean;
-  gridSpan: "large" | "small" | "medium" | "full"; // for asymmetric layout
   liveUrl?: string;
   stats?: { label: string; value: string }[];
+  isPlaceholder?: boolean;
 }
 
 export interface Service {
   id: string;
   number: string;
   title: string;
+  punchline: string;
   subtitle: string;
   description: string;
   features: string[];
@@ -50,7 +51,11 @@ export interface Testimonial {
 
 export interface TechItem {
   name: string;
-  category: "Design & Web" | "Visuals & Animation" | "Speed & Cloud" | "Frontend" | "Backend & DB" | "Animation & WebGL" | "Design & Strategy";
+  category:
+    | "Frontend & Web"
+    | "Backend & Data"
+    | "Motion & 3D"
+    | "Cloud & Tooling";
   description: string;
   iconName: string;
   featured?: boolean;
@@ -78,4 +83,3 @@ export interface FeedbackSubmission {
   feedback: string;
   createdAt?: string;
 }
-

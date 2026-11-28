@@ -2,115 +2,115 @@ import { TechItem } from "@/lib/types";
 
 export const TECH_STACK: TechItem[] = [
   {
-    name: "React",
-    category: "Design & Web" as const,
-    description: "Smooth, interactive component architectures for web and mobile apps.",
-    iconName: "Atom",
-    featured: true
-  },
-  {
     name: "Next.js",
-    category: "Design & Web" as const,
-    description: "Ultra-fast SSR, full-stack App Router, and built-in SEO performance.",
+    category: "Frontend & Web",
+    description: "App Router, server rendering, and sub-second page transitions.",
     iconName: "Globe",
-    featured: true
+    featured: true,
   },
   {
-    name: "Node.js",
-    category: "Speed & Cloud" as const,
-    description: "High-throughput asynchronous backend server runtime and APIs.",
-    iconName: "Server",
-    featured: true
-  },
-  {
-    name: "Express.js",
-    category: "Speed & Cloud" as const,
-    description: "Minimalist, robust HTTP server framework for microservices & REST APIs.",
-    iconName: "Server",
-    featured: true
-  },
-  {
-    name: "MongoDB",
-    category: "Speed & Cloud" as const,
-    description: "NoSQL document database for scalable, high-speed data storage.",
-    iconName: "Database",
-    featured: true
-  },
-  {
-    name: "JavaScript",
-    category: "Design & Web" as const,
-    description: "Core programming language powering modern web & mobile applications.",
-    iconName: "Code2",
-    featured: true
+    name: "React",
+    category: "Frontend & Web",
+    description: "Composable UI primitives for web and native mobile.",
+    iconName: "Atom",
+    featured: true,
   },
   {
     name: "TypeScript",
-    category: "Design & Web" as const,
-    description: "Strongly typed JavaScript providing enterprise-grade stability.",
+    category: "Frontend & Web",
+    description: "End-to-end type safety from database schema to button props.",
     iconName: "Code2",
-    featured: true
+    featured: true,
   },
   {
     name: "Tailwind CSS",
-    category: "Design & Web" as const,
-    description: "Utility-first CSS framework for rapid, custom, responsive UI designs.",
+    category: "Frontend & Web",
+    description: "Design-token utility styling with zero unused CSS overhead.",
     iconName: "Palette",
-    featured: true
-  },
-  {
-    name: "HTML5",
-    category: "Design & Web" as const,
-    description: "Semantic web structure with modern browser API capabilities.",
-    iconName: "Code2",
-    featured: true
-  },
-  {
-    name: "CSS3",
-    category: "Design & Web" as const,
-    description: "Advanced styling, flexbox/grid layouts, keyframe animations & filters.",
-    iconName: "Palette",
-    featured: true
-  },
-  {
-    name: "Git",
-    category: "Speed & Cloud" as const,
-    description: "Distributed version control system for reliable code tracking.",
-    iconName: "GitBranch",
-    featured: true
-  },
-  {
-    name: "GitHub",
-    category: "Speed & Cloud" as const,
-    description: "Cloud repository hosting, CI/CD automated deployments & collaboration.",
-    iconName: "Github",
-    featured: true
-  },
-  {
-    name: "Firebase",
-    category: "Speed & Cloud" as const,
-    description: "Real-time database, authentication, push notifications & cloud functions.",
-    iconName: "Flame",
-    featured: true
+    featured: true,
   },
   {
     name: "Framer Motion",
-    category: "Visuals & Animation" as const,
-    description: "Fluid spring animations and gesture interactions for React applications.",
+    category: "Motion & 3D",
+    description: "Spring physics, layout animations, and reduced-motion guards.",
     iconName: "Sparkles",
-    featured: true
+    featured: true,
+  },
+  {
+    name: "Lenis",
+    category: "Motion & 3D",
+    description: "Silky momentum scrolling synced to requestAnimationFrame.",
+    iconName: "Zap",
+    featured: true,
   },
   {
     name: "GSAP",
-    category: "Visuals & Animation" as const,
-    description: "Professional-grade scroll-triggered timeline animations and effects.",
+    category: "Motion & 3D",
+    description: "Precision timeline sequencing for interactive product launches.",
     iconName: "Zap",
-    featured: true
+    featured: true,
   },
   {
     name: "Three.js",
-    category: "Visuals & Animation" as const,
-    description: "Interactive 3D WebGL scenes, shader effects, and spatial graphics.",
+    category: "Motion & 3D",
+    description: "Custom WebGL shaders and lightweight spatial scenes.",
     iconName: "Box",
-    featured: true
-  }
+    featured: true,
+  },
+  {
+    name: "Node.js",
+    category: "Backend & Data",
+    description: "High-throughput APIs, webhooks, and real-time services.",
+    iconName: "Server",
+    featured: true,
+  },
+  {
+    name: "MongoDB",
+    category: "Backend & Data",
+    description: "Flexible document persistence built for rapid product iteration.",
+    iconName: "Database",
+    featured: true,
+  },
+  {
+    name: "PostgreSQL",
+    category: "Backend & Data",
+    description: "Relational integrity for multi-tenant SaaS & ₹ billing ledgers.",
+    iconName: "Database",
+    featured: true,
+  },
+  {
+    name: "Firebase",
+    category: "Backend & Data",
+    description: "Real-time Firestore listeners, auth, and push notifications.",
+    iconName: "Flame",
+    featured: true,
+  },
+  {
+    name: "React Native",
+    category: "Frontend & Web",
+    description: "Cross-platform Android and iOS builds with shared business logic.",
+    iconName: "Smartphone",
+    featured: true,
+  },
+  {
+    name: "Vercel",
+    category: "Cloud & Tooling",
+    description: "Edge network deployments, preview branches, and Web Analytics.",
+    iconName: "Cloud",
+    featured: true,
+  },
+  {
+    name: "Git & GitHub",
+    category: "Cloud & Tooling",
+    description: "Clean PR workflows, CI checks, and automated releases.",
+    iconName: "GitBranch",
+    featured: true,
+  },
+  {
+    name: "Figma",
+    category: "Cloud & Tooling",
+    description: "Tokenized component specs and interactive product prototypes.",
+    iconName: "Layers",
+    featured: true,
+  },
 ];

@@ -3,50 +3,50 @@ import { ProcessStep } from "@/lib/types";
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "01",
-    title: "DISCOVER",
-    subtitle: "Strategy, Research & Planning",
-    description: "We learn about your business goals, target customers, and market to build a clear roadmap for your project.",
+    title: "Discover",
+    subtitle: "Scope, users & constraints",
+    description:
+      "We map your product goals, user journeys, and ₹ INR scope before writing a single line of code.",
     details: [
-      "Understanding Your Business Goals",
-      "Customer & Competitor Analysis",
-      "Project Roadmap & Timeline Planning",
-      "Scope & Milestone Definitions"
-    ]
+      "Product & Audience Audit",
+      "Clear Milestone & ₹ Budget Plan",
+      "Technical Feasibility Check",
+    ],
   },
   {
     number: "02",
-    title: "DESIGN",
-    subtitle: "Visual Identity & Page Layouts",
-    description: "We turn your brand vision into stunning web designs with custom layouts, colors, and interactive previews.",
+    title: "Architect",
+    subtitle: "Design system & data model",
+    description:
+      "We pair wireframes, typography tokens, and database schemas so design and engineering move as one.",
     details: [
-      "Custom Brand & Typography Direction",
-      "Responsive Layout Designs for Mobile & Desktop",
-      "Interactive Page Prototypes",
-      "Visual & Motion Design Guidelines"
-    ]
+      "Tokens & Component System",
+      "API & Schema Blueprint",
+      "Interactive Prototype Review",
+    ],
   },
   {
     number: "03",
-    title: "DEVELOP",
-    subtitle: "Fast & Reliable Building",
-    description: "We build your website using modern, secure tools engineered for lightning-fast speeds and smooth performance.",
+    title: "Engineer",
+    subtitle: "Fast, tested full-stack code",
+    description:
+      "Weekly staging drops in strict TypeScript—responsive across every breakpoint with crisp 60fps motion.",
     details: [
-      "Clean & Optimized Development",
-      "Fully Mobile-Responsive Layouts",
-      "Smooth Animations & Interactions",
-      "Easy-to-use Content Management"
-    ]
+      "Next.js / React Native Build",
+      "Performance & Accessibility QA",
+      "Weekly Live Preview Links",
+    ],
   },
   {
     number: "04",
-    title: "LAUNCH",
-    subtitle: "Testing, Optimization & Handover",
-    description: "We thoroughly test your website across all mobile phones, tablets, and browsers before launching seamlessly.",
+    title: "Launch",
+    subtitle: "Deploy, measure & iterate",
+    description:
+      "Zero-downtime Vercel or store release, SEO verification, analytics wiring, and clean handover.",
     details: [
-      "Comprehensive Testing Across All Devices",
-      "Search Engine Optimization (SEO) Prep",
-      "Fast & Secure Cloud Hosting Setup",
-      "Client Training & Easy Project Handover"
-    ]
-  }
+      "Core Web Vitals Verification",
+      "SEO, Sitemap & OG Setup",
+      "Post-Launch Engineering Support",
+    ],
+  },
 ];

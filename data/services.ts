@@ -1,100 +1,93 @@
 import { Service } from "@/lib/types";
 
+/**
+ * Core 5 SangamX Services (01–05).
+ * Keep aligned with Footer "What we build" and Contact form options.
+ */
 export const SERVICES: Service[] = [
   {
-    id: "web-development",
+    id: "websites-web-apps",
     number: "01",
-    title: "WEBSITE DEVELOPMENT",
-    subtitle: "High-performance marketing & brand websites",
-    description: "We build bespoke, ultra-fast websites designed to captivate visitors and convert them into paying clients.",
+    title: "Websites & Web Apps",
+    punchline: "Pages that load fast and convert.",
+    subtitle: "Marketing sites, portals & custom Next.js builds",
+    description:
+      "Bespoke websites and web applications engineered for sub-second speed, crisp SEO, and unmistakable brand presence.",
     features: [
-      "Custom Design & Page Layouts",
-      "Perfect Mobile & Desktop Responsiveness",
-      "Ultra-Fast Loading Speed",
-      "Search Engine Optimization (SEO)",
-      "Easy Content Management System"
+      "Custom App Router Architecture",
+      "Responsive Mobile-First Layouts",
+      "Technical SEO & Structured Metadata",
+      "CMS & Content Config Integration",
     ],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    deliverables: ["Complete Website", "Easy Content Admin", "SEO Configuration", "Domain & Launch Setup"]
+    deliverables: ["Production Web App", "SEO & OG Setup", "Vercel Deployment"],
   },
   {
-    id: "web-applications",
+    id: "mobile-applications",
     number: "02",
-    title: "WEB APPLICATIONS",
-    subtitle: "Custom business dashboards & online tools",
-    description: "From custom customer portals to business management tools, we build easy-to-use software tailored to your workflows.",
+    title: "Mobile Applications",
+    punchline: "Pocket-sized speed on iOS & Android.",
+    subtitle: "Cross-platform mobile apps built to feel native",
+    description:
+      "Smooth, offline-resilient mobile applications connected to real-time cloud backends and clean Play Store / App Store pipelines.",
     features: [
-      "Custom Business Web Applications",
-      "Secure User Login & Roles",
-      "Real-time Data & Notifications",
-      "Integration with Your Favorite Tools",
-      "Mobile-Friendly Dashboard Design"
+      "Native-Feel Gestures & Navigation",
+      "Real-Time Sync & Push Alerts",
+      "Offline-First Local Caching",
+      "Store Release & Telemetry Setup",
     ],
-    technologies: ["React", "Next.js", "Node.js", "MongoDB"],
-    deliverables: ["Custom Web App", "User Access Control", "Database Setup", "Training & Support"]
+    technologies: ["React Native", "Expo", "TypeScript", "Firebase"],
+    deliverables: ["iOS / Android Builds", "API Integration", "Store Listing Prep"],
   },
   {
-    id: "e-commerce",
+    id: "saas-platforms",
     number: "03",
-    title: "ONLINE STORES & E-COMMERCE",
-    subtitle: "High-converting online store experiences",
-    description: "High-converting online store experiences designed for growing brands. Fast product browsing and seamless checkout.",
+    title: "Full-Stack SaaS Platforms",
+    punchline: "Software people actually pay for.",
+    subtitle: "Multi-tenant dashboards, auth & ₹ INR billing",
+    description:
+      "End-to-end product engineering—from database modeling and role-based access to Razorpay/Stripe subscriptions and live analytics.",
     features: [
-      "Custom Storefront Design",
-      "Fast Product Page Loading",
-      "Mobile-Optimized Shopping Cart",
-      "Secure Payment Gateways (Stripe/PayPal)",
-      "Inventory & Order Management"
+      "Role-Based Auth & Workspaces",
+      "Razorpay / Stripe Billing Flows",
+      "Real-Time Dashboards & Webhooks",
+      "Scalable API & Database Design",
     ],
-    technologies: ["Shopify", "Next.js", "Tailwind CSS", "Stripe"],
-    deliverables: ["Online Store Setup", "Payment Gateway Integration", "Product Catalog Setup", "Store Training"]
+    technologies: ["Next.js", "Node.js", "PostgreSQL / MongoDB", "Razorpay"],
+    deliverables: ["Full-Stack SaaS MVP", "Auth & Billing", "Admin Controls"],
   },
   {
-    id: "ui-ux-design",
+    id: "ui-ux-design-systems",
     number: "04",
-    title: "UI / UX & BRAND DESIGN",
-    subtitle: "Visual design & customer user experience",
-    description: "Visual designs and intuitive layouts that make your business look premium, professional, and memorable.",
+    title: "UI/UX & Design Systems",
+    punchline: "Interfaces with a point of view.",
+    subtitle: "Tokenized component libraries & product UX",
+    description:
+      "Cohesive visual systems, typography scales, and reusable Figma-to-code component kits that make every screen feel effortless.",
     features: [
-      "Brand Identity & Visual Style",
-      "Custom Website Page Designs",
-      "Interactive Page Prototypes",
-      "User-Friendly Navigation Layouts",
-      "Mobile App & Web Visuals"
+      "Design Tokens & Type Hierarchy",
+      "Accessible Component Primitives",
+      "Interactive Clickable Prototypes",
+      "Conversion-Focused User Flows",
     ],
-    technologies: ["Figma", "Design Systems", "Prototyping"],
-    deliverables: ["Figma Design Files", "Brand Visual Guidelines", "Clickable Prototype", "Ready for Launch"]
+    technologies: ["Figma", "Design Tokens", "Radix / Tailwind", "WCAG AA"],
+    deliverables: ["Design System", "Token Spec", "Production UI Kit"],
   },
   {
     id: "interactive-experiences",
     number: "05",
-    title: "INTERACTIVE EXPERIENCES",
-    subtitle: "Engaging animations & visual effects",
-    description: "Interactive brand moments that elevate your website. Smooth scroll animations, subtle 3D elements, and micro-interactions.",
+    title: "Interactive Experiences",
+    punchline: "Motion that earns attention.",
+    subtitle: "Scroll storytelling, micro-interactions & launches",
+    description:
+      "Scroll-choreographed product launches and tactile web moments engineered at 60fps with full reduced-motion accessibility.",
     features: [
-      "Smooth Scroll Animations",
-      "Interactive Product Displays",
-      "Custom Hover & Visual Effects",
-      "Engaging Brand Storytelling",
-      "High-Impact Landing Pages"
+      "Scroll-Triggered Choreography",
+      "Smooth Lenis + Framer Motion",
+      "60fps GPU-Composited Transitions",
+      "Prefers-Reduced-Motion Support",
     ],
-    technologies: ["Framer Motion", "GSAP", "Three.js"],
-    deliverables: ["Interactive Landing Page", "Custom Animation Modules", "Cross-Device Quality Polish"]
+    technologies: ["Framer Motion", "Lenis", "GSAP", "Three.js"],
+    deliverables: ["Launch Microsite", "Motion Library", "Performance Audit"],
   },
-  {
-    id: "maintenance-support",
-    number: "06",
-    title: "CARE & SUPPORT",
-    subtitle: "Ongoing updates, security & optimization",
-    description: "Continuous care for your website to keep it fast, secure, up-to-date, and growing alongside your business.",
-    features: [
-      "Monthly Security & Speed Checks",
-      "Regular Content Updates",
-      "New Feature & Page Additions",
-      "99.9% Website Uptime Monitoring",
-      "Direct Support Channel"
-    ],
-    technologies: ["Vercel", "Security Audits", "Uptime Monitoring"],
-    deliverables: ["Monthly Health Reports", "Priority Support", "Ongoing Website Improvements"]
-  }
 ];

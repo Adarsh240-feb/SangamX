@@ -1,245 +1,164 @@
 import { Project } from "@/lib/types";
 
+/**
+ * ============================================================================
+ * EDITABLE CASE STUDIES CONFIG (PLACEHOLDER / SAMPLE SHOWCASE DATA)
+ * ----------------------------------------------------------------------------
+ * Replace or extend entries below with your verified client case studies.
+ * - Add screenshot files to /public/projects/<slug>.png and set `image`.
+ * - Set `isPlaceholder: false` once verified client metrics/copy are final.
+ * ============================================================================
+ */
 export const PROJECTS: Project[] = [
   {
     slug: "link2logistics",
     number: "01",
     title: "Link2Logistics",
-    category: "Logistics & Warehouse Management",
-    client: "Link2Logistics Inc.",
+    category: "Full-Stack SaaS · Logistics",
+    client: "Link2Logistics (Sample Case)",
     year: "2026",
-    description: "Streamline your logistics with real-time inventory, smart tracking, and seamless operations. Complete warehouse management platform.",
-    longDescription: "Link2Logistics is an enterprise logistics and warehouse management web application engineered for high-throughput supply chains, live inventory telemetry, and automated order fulfillment.",
-    challenge: "Traditional logistics software suffered from fragmented inventory tracking, high latency telemetry, and legacy user interfaces.",
-    approach: "We built a modern, high-performance Next.js web application paired with real-time tracking streams and an ultra-responsive dark interface.",
+    tagline: "Real-time fleet & warehouse telemetry at <50ms latency.",
+    description:
+      "Placeholder case study — Enterprise warehouse and dispatch platform engineered with live inventory streams, automated routing, and a dark control room UI.",
     deliverables: [
-      "Brand Identity & UX System",
-      "Next.js Web Application",
-      "Real-Time Telemetry Dashboard",
-      "Automated Dispatch Engine"
+      "Next.js App Router Platform",
+      "WebSocket Telemetry Feed",
+      "Dispatch & Inventory Dashboard",
     ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "WebSockets"],
-    image: "/projects/link2logistics.png",
-    galleryImages: [
-      "/projects/link2logistics.png"
-    ],
+    technologies: ["Next.js", "TypeScript", "Node.js", "WebSockets"],
+    tone: "amber",
     featured: true,
-    gridSpan: "large" as const,
     liveUrl: "https://www.link2logistics.com/",
     stats: [
-      { label: "Inventory Sync", value: "Real-time" },
-      { label: "Data Latency", value: "<50ms" },
-      { label: "Efficiency Boost", value: "+160%" }
-    ]
+      { label: "Latency", value: "<50ms" },
+      { label: "Ops Gain", value: "+160%" },
+    ],
+    isPlaceholder: true,
   },
   {
-    slug: "uit-map",
+    slug: "sangam-darshan",
     number: "02",
-    title: "UIT Map",
-    category: "Interactive Campus Navigation",
-    client: "United Institute of Technology",
-    year: "2025",
-    description: "Interactive campus navigation and geospatial mapping platform empowering students and visitors to explore UIT effortlessly.",
-    longDescription: "UIT Map provides turn-by-turn campus navigation, building details, and interactive departmental location guides for students, faculty, and event guests.",
-    challenge: "Large academic campuses can be challenging to navigate for new students and visitors during events.",
-    approach: "Developed an intuitive interactive map interface with instant location search, building routes, and mobile-optimized responsiveness.",
+    title: "Sangam Darshan",
+    category: "Web Platform · Cultural Tourism",
+    client: "Sangam Darshan (Sample Case)",
+    year: "2026",
+    tagline: "Transparent pilgrimage & boat reservations built for scale.",
+    description:
+      "Placeholder case study — Warm cultural booking web app simplifying ritual packages, boat reservations, and curated Prayagraj heritage guides with ₹ INR checkout.",
     deliverables: [
-      "Geospatial Map UI",
-      "Campus Route Planner",
-      "Mobile Navigation Web App",
-      "Department Directory Search"
+      "Custom Booking Engine",
+      "Razorpay / Stripe Checkout",
+      "Mobile-First Itinerary Guide",
     ],
-    technologies: ["React", "Next.js", "Tailwind CSS", "Mapbox / Leaflet", "Framer Motion"],
-    image: "/projects/uit-map.png",
-    galleryImages: [
-      "/projects/uit-map.png"
-    ],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Razorpay"],
+    tone: "copper",
     featured: true,
-    gridSpan: "small" as const,
-    liveUrl: "https://uitmap.com/",
+    liveUrl: "https://sangamdarshan.com/",
     stats: [
-      { label: "Campus Coverage", value: "100%" },
-      { label: "Search Speed", value: "Instant" }
-    ]
-  },
-  {
-    slug: "wiki-club-tech-uit",
-    number: "03",
-    title: "Wiki Club Tech UIT",
-    category: "Student Tech & Open Source",
-    client: "Wiki Club Tech UIT",
-    year: "2025",
-    description: "Official community hub for Wiki Club Tech UIT, empowering student developers with open-source initiatives and tech workshops.",
-    longDescription: "Wiki Club Tech UIT serves as the digital home for open-source contributions, technical skill building, hackathons, and student-led software projects.",
-    challenge: "Unifying student developers under one platform to showcase projects, announce workshops, and encourage open-source contributions.",
-    approach: "Designed a dynamic, developer-centric community portal featuring project showcases, event registration, and student leaderboards.",
-    deliverables: [
-      "Community Web Platform",
-      "Event Registration Portal",
-      "Open Source Showcase",
-      "Member Directory"
+      { label: "Pilgrims", value: "15K+" },
+      { label: "Satisfaction", value: "98%" },
     ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "REST API"],
-    image: "/projects/wiki-club-tech-uit.png",
-    galleryImages: [
-      "/projects/wiki-club-tech-uit.png"
-    ],
-    featured: true,
-    gridSpan: "small" as const,
-    liveUrl: "https://uit.wikiclubtech.org/",
-    stats: [
-      { label: "Community Members", value: "500+" },
-      { label: "Open Source Projects", value: "25+" }
-    ]
+    isPlaceholder: true,
   },
   {
     slug: "gdg-prayagraj",
-    number: "04",
+    number: "03",
     title: "GDG Prayagraj",
-    category: "Google Developer Group Platform",
-    client: "GDG Prayagraj Community",
+    category: "Community Platform · DevFest",
+    client: "GDG Community (Sample Case)",
     year: "2026",
-    description: "Official Google Developer Group Prayagraj portal connecting tech enthusiasts, DevFests, speaker sessions, and Google Cloud workshops.",
-    longDescription: "GDG Prayagraj unites developers, designers, and cloud architects across the region through technical conferences, speaker tracks, and hands-on workshops.",
-    challenge: "Showcasing annual DevFest events, speaker lineups, agendas, and community updates with Google's modern design philosophy.",
-    approach: "Engineered a high-performance event web application featuring event schedules, speaker profiles, direct RSVP integration, and dark mode visuals.",
+    tagline: "DevFest schedules, speaker lineups & instant RSVPs.",
+    description:
+      "Placeholder case study — High-concurrency conference portal uniting regional developers, speaker tracks, and live event updates on Firebase and Next.js.",
     deliverables: [
-      "DevFest Platform",
-      "Speaker & Schedule Manager",
-      "Community Hub",
-      "RSVP & Ticket Integration"
+      "Conference Web App",
+      "Speaker & Track Explorer",
+      "Live RSVP Integration",
     ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Framer Motion"],
-    image: "/projects/gdg-prayagraj.png",
-    galleryImages: [
-      "/projects/gdg-prayagraj.png"
-    ],
+    technologies: ["Next.js", "Firebase", "Framer Motion", "TypeScript"],
+    tone: "espresso",
     featured: true,
-    gridSpan: "large" as const,
     liveUrl: "https://gdgprayagraj.com/",
     stats: [
-      { label: "DevFest Attendees", value: "1,200+" },
-      { label: "Community Reach", value: "5,000+" }
-    ]
+      { label: "Attendees", value: "1,200+" },
+      { label: "Reach", value: "5,000+" },
+    ],
+    isPlaceholder: true,
   },
   {
-    slug: "ritik-portfolio",
-    number: "05",
-    title: "Ritik Portfolio",
-    category: "Developer Portfolio & Showcase",
-    client: "Ritik Personal Brand",
+    slug: "vynco-app",
+    number: "04",
+    title: "Vynco Mobile",
+    category: "Mobile Application · Android",
+    client: "Vynco Technologies (Sample Case)",
     year: "2025",
-    description: "Full-stack developer portfolio showcasing modern web engineering, interactive interfaces, micro-animations, and full-stack projects.",
-    longDescription: "A modern developer showcase built to demonstrate technical skills, interactive frontend design, micro-animations, and full-stack projects.",
-    challenge: "Crafting a distinctive digital portfolio that balances technical depth with refined aesthetic design.",
-    approach: "Implemented interactive project cards, sleek dark glassmorphism styling, fluid transitions, and responsive layout grids.",
+    tagline: "Offline-capable utility app shipped to 10,000+ Play Store users.",
+    description:
+      "Placeholder case study — Lean React Native mobile client backed by cloud REST APIs, real-time sync, and low-memory performance across Android devices.",
     deliverables: [
-      "Personal Branding Site",
-      "Interactive Project Grid",
-      "Skill & Tech Stack Showcase",
-      "Contact Integration"
+      "Android Mobile App",
+      "Cloud Sync Backend",
+      "Push Notification Pipeline",
     ],
-    technologies: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
-    image: "/projects/ritik-portfolio.png",
-    galleryImages: [
-      "/projects/ritik-portfolio.png"
-    ],
+    technologies: ["React Native", "Node.js", "Firebase", "REST API"],
+    tone: "sand",
     featured: true,
-    gridSpan: "small" as const,
-    liveUrl: "https://ritik-xi.vercel.app/",
+    liveUrl:
+      "https://play.google.com/store/apps/details?id=com.vynco.app&pcampaignid=web_share",
     stats: [
-      { label: "Performance Score", value: "100" },
-      { label: "Interactive Components", value: "20+" }
-    ]
+      { label: "Downloads", value: "10K+" },
+      { label: "Rating", value: "4.8★" },
+    ],
+    isPlaceholder: true,
+  },
+  {
+    slug: "uit-map",
+    number: "05",
+    title: "UIT Campus Map",
+    category: "Interactive Experience · Geospatial",
+    client: "UIT Campus (Sample Case)",
+    year: "2025",
+    tagline: "Instant turn-by-turn campus routing and building search.",
+    description:
+      "Placeholder case study — Interactive geospatial campus directory enabling students and guests to search departments and navigate buildings effortlessly.",
+    deliverables: [
+      "Interactive Map UI",
+      "Instant Route Search",
+      "Mobile Web Navigation",
+    ],
+    technologies: ["React", "Next.js", "Leaflet", "Framer Motion"],
+    tone: "amber",
+    featured: true,
+    liveUrl: "https://uitmap.com/",
+    stats: [
+      { label: "Coverage", value: "100%" },
+      { label: "Search", value: "Instant" },
+    ],
+    isPlaceholder: true,
   },
   {
     slug: "udaan-ugi",
     number: "06",
-    title: "Udaan UGI",
-    category: "College Fest & Event Portal",
-    client: "United Group of Institutions",
+    title: "Udaan UGI Portal",
+    category: "Web App · High-Concurrency Events",
+    client: "UGI Fest (Sample Case)",
     year: "2025",
-    description: "Annual mega technical and cultural fest portal for UGI, handling registrations, schedules, celebrity nights, and live leaderboards.",
-    longDescription: "Udaan UGI is the flagship digital platform for UGI's largest annual festival, managing thousands of student event registrations and live announcements.",
-    challenge: "High concurrency demands during peak registration windows for dozens of technical and cultural competitions.",
-    approach: "Architected a scalable Next.js event management web application with instant event filtering, registration flows, and digital pass generation.",
+    tagline: "10,000+ student registrations & digital passes under peak load.",
+    description:
+      "Placeholder case study — Flagship festival platform managing 40+ technical and cultural events with instant filtering, live schedules, and QR pass generation.",
     deliverables: [
-      "Fest Landing Web App",
-      "Event Registration Portal",
-      "Digital Pass System",
-      "Live Schedule Timeline"
+      "Fest Registration Portal",
+      "Digital Pass Generator",
+      "Live Schedule Timeline",
     ],
-    technologies: ["Next.js", "React", "Tailwind CSS", "Node.js", "MongoDB"],
-    image: "/projects/udaan-ugi.png",
-    galleryImages: [
-      "/projects/udaan-ugi.png"
-    ],
+    technologies: ["Next.js", "Node.js", "MongoDB", "Tailwind CSS"],
+    tone: "copper",
     featured: true,
-    gridSpan: "small" as const,
     liveUrl: "https://udaan-ugi.vercel.app/",
     stats: [
-      { label: "Fest Registrations", value: "10,000+" },
-      { label: "Events Managed", value: "40+" }
-    ]
+      { label: "Registrations", value: "10K+" },
+      { label: "Events", value: "40+" },
+    ],
+    isPlaceholder: true,
   },
-  {
-    slug: "sangam-darshan",
-    number: "07",
-    title: "Sangam Darshan",
-    category: "Spiritual & Cultural Tourism",
-    client: "Sangam Darshan Tourism",
-    year: "2026",
-    description: "Digital pilgrimage and heritage platform offering boat bookings, ritual arrangements, and cultural guides for Prayagraj Sangam & Kumbh Mela.",
-    longDescription: "Sangam Darshan brings ease and transparency to spiritual tourism in Prayagraj, offering devotees seamless boat trip bookings, ritual packages, and heritage tours.",
-    challenge: "Making sacred tourism easily accessible, transparent, and simple to book for visitors across the globe.",
-    approach: "Designed a warm, golden-accented cultural booking portal with transparent pricing, instant booking confirmation, and interactive tour guides.",
-    deliverables: [
-      "Tourism Booking Web App",
-      "Boat & Ritual Reservation System",
-      "Interactive Heritage Directory",
-      "Payment Gateway Integration"
-    ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Razorpay / Stripe"],
-    image: "/projects/sangam-darshan.png",
-    galleryImages: [
-      "/projects/sangam-darshan.png"
-    ],
-    featured: true,
-    gridSpan: "large" as const,
-    liveUrl: "https://sangamdarshan.com/",
-    stats: [
-      { label: "Pilgrims Served", value: "15,000+" },
-      { label: "User Satisfaction", value: "98%" }
-    ]
-  },
-  {
-    slug: "vynco-app",
-    number: "08",
-    title: "Vynco App",
-    category: "Mobile Utility Application",
-    client: "Vynco Technologies",
-    year: "2025",
-    description: "Feature-rich Android application available on Google Play Store, engineered for intuitive utility, real-time sync, and sleek mobile UI.",
-    longDescription: "Vynco is a modern Android application engineered to deliver high-performance user utilities, cloud synchronization, and responsive mobile interfaces.",
-    challenge: "Creating a fluid mobile user experience across diverse Android devices while maintaining low memory overhead.",
-    approach: "Built a native mobile client connected to cloud microservices with offline capability and instant push notifications.",
-    deliverables: [
-      "Android Mobile Application",
-      "Google Play Store Listing",
-      "Cloud REST API Backend",
-      "Push Notification System"
-    ],
-    technologies: ["React Native", "Android SDK", "Node.js", "REST APIs", "Firebase"],
-    image: "/projects/vynco-app.png",
-    galleryImages: [
-      "/projects/vynco-app.png"
-    ],
-    featured: true,
-    gridSpan: "small" as const,
-    liveUrl: "https://play.google.com/store/apps/details?id=com.vynco.app&pcampaignid=web_share",
-    stats: [
-      { label: "Play Store Downloads", value: "10,000+" },
-      { label: "App Rating", value: "4.8 ★" }
-    ]
-  }
 ];
