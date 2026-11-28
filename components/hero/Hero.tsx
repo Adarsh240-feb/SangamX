@@ -1,155 +1,102 @@
 "use client";
 
-import Link from "next/link";
-import { motion, Variants } from "framer-motion";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { HERO_COPY } from "@/data/site";
 import { HeroBackground } from "./HeroBackground";
+import { PillButton } from "../ui/PillButton";
 import { MagneticButton } from "../ui/MagneticButton";
 
-// Framer Motion Staggered Container for 3D Word Assembly
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.15,
-    },
-  },
-};
-
-// 3D "Thrown in Perspective" Spring Variant for each word
-const word3DVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 90,
-    z: -400,
-    rotateX: -70,
-    rotateY: 25,
-    rotateZ: -10,
-    scale: 0.4,
-    filter: "blur(12px)",
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    z: 0,
-    rotateX: 0,
-    rotateY: 0,
-    rotateZ: 0,
-    scale: 1,
-    filter: "blur(0px)",
-    transition: {
-      type: "spring",
-      stiffness: 140,
-      damping: 14,
-      mass: 0.8,
-    },
-  },
-};
-
-const itemUpVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "spring",
-      stiffness: 100,
-      damping: 18,
-      delay: 0.8,
-    },
-  },
-};
-
 export function Hero() {
-  const line1 = ["WE", "BUILD", "WEBSITES", "&"];
-  const line3 = ["THAT", "TRANSFORM", "BRANDS."];
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative min-h-[92vh] md:min-h-screen pt-24 md:pt-32 pb-16 flex flex-col justify-center overflow-hidden">
+    <section className="relative min-h-[calc(100svh-68px)] md:min-h-[calc(100svh-80px)] flex flex-col justify-center overflow-hidden bg-background pt-8 pb-20 md:py-16">
       <HeroBackground />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        {/* Editorial Centered Motion Assembly Container */}
+      <div className="container-editorial relative z-10 flex flex-col items-center text-center">
+        {/* Eyebrow Pill */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col items-center text-center max-w-5xl mx-auto space-y-8"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-6 inline-flex items-center gap-2 rounded-pill bg-elevated/90 border border-cream/15 px-4 py-1.5 text-xs font-semibold tracking-wider text-muted uppercase"
         >
-          {/* Main 3D Thrown Headline Container */}
-          <div className="relative w-full [perspective:1200px] [transform-style:preserve-3d]">
-            <h1 className="font-extrabold tracking-tight text-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl uppercase leading-[1.05] select-none">
-              {/* Line 1 Words */}
-              <div className="flex flex-wrap justify-center gap-x-3 sm:gap-x-5 md:gap-x-6 [transform-style:preserve-3d]">
-                {line1.map((word, idx) => (
-                  <motion.span
-                    key={`line1-${idx}`}
-                    variants={word3DVariants}
-                    className="inline-block origin-bottom transition-colors hover:text-indigo-400 [transform-style:preserve-3d]"
-                  >
-                    {word}
-                  </motion.span>
-                ))}
-              </div>
-
-              {/* Line 2 Word (Applications - Italic Gradient) */}
-              <div className="my-1 sm:my-2 [transform-style:preserve-3d]">
-                <motion.span
-                  variants={word3DVariants}
-                  className="inline-block bg-clip-text text-transparent bg-gradient-to-r from-orange-400 via-amber-200 to-indigo-300 italic font-serif lowercase font-normal drop-shadow-[0_10px_20px_rgba(249,115,22,0.2)] [transform-style:preserve-3d]"
-                >
-                  applications
-                </motion.span>
-              </div>
-
-              {/* Line 3 Words */}
-              <div className="flex flex-wrap justify-center gap-x-3 sm:gap-x-5 md:gap-x-6 [transform-style:preserve-3d]">
-                {line3.map((word, idx) => (
-                  <motion.span
-                    key={`line3-${idx}`}
-                    variants={word3DVariants}
-                    className="inline-block origin-bottom transition-colors hover:text-orange-400 [transform-style:preserve-3d]"
-                  >
-                    {word}
-                  </motion.span>
-                ))}
-              </div>
-            </h1>
-          </div>
-
-          {/* Subtitle */}
-          <motion.div variants={itemUpVariants}>
-            <p className="text-base sm:text-xl text-white/70 leading-relaxed max-w-2xl font-normal">
-              Handcrafted custom websites, full-stack web applications, and mobile apps engineered to deliver seamless user experiences and high performance.
-            </p>
-          </motion.div>
-
-          {/* Primary Action Buttons */}
-          <motion.div variants={itemUpVariants} className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <MagneticButton dataCursor="WORK">
-              <Link
-                href="#work"
-                className="px-8 py-4 rounded-full bg-white text-black font-mono text-xs font-extrabold tracking-widest uppercase hover:bg-neutral-200 transition-colors flex items-center gap-2 shadow-xl shadow-white/10"
-              >
-                <span>EXPLORE WORK</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </MagneticButton>
-
-            <MagneticButton dataCursor="SERVICES">
-              <Link
-                href="#services"
-                className="px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 text-white border border-white/15 font-mono text-xs font-extrabold tracking-widest uppercase transition-colors flex items-center gap-2 backdrop-blur-md"
-              >
-                <span>OUR SERVICES</span>
-                <ArrowUpRight className="w-4 h-4 text-orange-400" />
-              </Link>
-            </MagneticButton>
-          </motion.div>
-
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+          <span>{HERO_COPY.eyebrow}</span>
         </motion.div>
+
+        {/* Hero Headline (Matches SangamX message + Hytz bold condensed rhythm) */}
+        <motion.h1
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+          className="hero-headline max-w-4xl text-cream"
+        >
+          {HERO_COPY.line1}{" "}
+          <span className="text-accent">{HERO_COPY.highlightWord}</span>{" "}
+          <span className="block sm:inline">{HERO_COPY.line2}</span>
+        </motion.h1>
+
+        {/* Punchy Subcopy */}
+        <motion.p
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-6 max-w-xl text-base sm:text-lg text-muted leading-relaxed font-normal"
+        >
+          {HERO_COPY.subtitle}
+        </motion.p>
+
+        {/* Dual Hytz-Style Pill CTAs */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+        >
+          <MagneticButton dataCursor="WORK">
+            <PillButton
+              href={HERO_COPY.primaryCta.href}
+              label={HERO_COPY.primaryCta.label}
+              variant="cream"
+              icon="arrow"
+              size="lg"
+            />
+          </MagneticButton>
+
+          <MagneticButton dataCursor="SERVICES">
+            <PillButton
+              href={HERO_COPY.secondaryCta.href}
+              label={HERO_COPY.secondaryCta.label}
+              variant="outline"
+              icon="up-right"
+              size="lg"
+            />
+          </MagneticButton>
+        </motion.div>
+
+        {/* Mobile Compact Capability Pills */}
+        <div className="mt-10 flex flex-wrap justify-center gap-2 md:hidden">
+          {HERO_COPY.orbitalNodes.map((node) => (
+            <span
+              key={node}
+              className="rounded-pill bg-elevated border border-cream/10 px-3 py-1 text-xs font-medium text-muted"
+            >
+              {node}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom Scroll Cue (Hytz-style vertical hairline) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      >
+        <span className="text-[10px] font-semibold tracking-[0.22em] text-muted uppercase">
+          Scroll
+        </span>
+        <span className="h-5 w-px bg-accent/80" />
       </div>
     </section>
   );
