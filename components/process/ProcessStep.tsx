@@ -6,10 +6,10 @@ interface ProcessStepProps {
 }
 
 const stepHeights = [
-  "lg:min-h-[260px]",
-  "lg:min-h-[310px]",
-  "lg:min-h-[360px]",
-  "lg:min-h-[410px]",
+  "lg:min-h-[340px]",
+  "lg:min-h-[395px]",
+  "lg:min-h-[450px]",
+  "lg:min-h-[505px]",
 ];
 
 export function ProcessStep({ step, index }: ProcessStepProps) {
