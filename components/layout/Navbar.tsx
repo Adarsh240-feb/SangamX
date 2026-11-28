@@ -85,7 +85,7 @@ export function Navbar() {
           {/* Center Detached Pill Navigation (Hytz signature) */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-2"
+            className="hidden lg:flex items-center gap-2"
           >
             {NAV_LINKS.map((link) => {
               const isRouteActive =
@@ -110,9 +110,9 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right CTA + Mobile Trigger */}
+          {/* Right CTA + Mobile/Tablet Trigger */}
           <div className="flex items-center gap-2.5">
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <PillButton
                 href="/contact"
                 label="Start a project"
@@ -122,7 +122,7 @@ export function Navbar() {
               />
             </div>
 
-            <div className="md:hidden">
+            <div className="lg:hidden">
               <PillButton
                 href="/contact"
                 label="Start a project"
@@ -136,7 +136,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              className="md:hidden flex h-10 w-10 items-center justify-center rounded-full bg-surface text-cream border border-cream/15 hover:border-accent/50 transition-colors"
+              className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full bg-surface text-cream border border-cream/15 hover:border-accent/50 transition-colors"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -144,7 +144,7 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Floating Card Dropdown Menu (Hytz-style) */}
+      {/* Mobile / Tablet Floating Card Dropdown Menu (Hytz-style) */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -152,7 +152,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-30 bg-black/65 backdrop-blur-sm md:hidden pt-[76px] px-4 pb-6"
+            className="fixed inset-0 z-30 bg-black/65 backdrop-blur-sm lg:hidden pt-[76px] px-4 pb-6"
             onClick={() => setMobileMenuOpen(false)}
           >
             <motion.nav

@@ -5,18 +5,19 @@ import { Reveal } from "../ui/Reveal";
 
 export function Services() {
   return (
-    <section id="services" className="relative py-24 md:py-36 bg-[#090A0F]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="services" className="relative py-24 md:py-32 bg-background">
+      <div className="container-editorial">
         <SectionHeading
-          tag="CORE CAPABILITIES"
-          title="WHAT WE BUILD"
-          description="We do not offer cookie-cutter templates. We craft tailored digital platforms engineered to solve specific business problems."
+          tag="Our services · 01–05"
+          title="Five disciplines,"
+          highlight="one collective."
+          description="No bloated agency handoffs. Senior engineers and product designers taking you from architecture to production."
         />
 
-        <div className="border-t border-white/10">
+        <div className="border-t border-cream/12">
           {SERVICES.map((service, idx) => (
-            <Reveal key={service.id} direction="up" delay={0.08 * (idx + 1)}>
-              <ServiceItem service={service} index={idx} />
+            <Reveal key={service.id} direction="up" delay={0.04 * idx}>
+              <ServiceItem service={service} defaultOpen={idx === 0} />
             </Reveal>
           ))}
         </div>
