@@ -1,38 +1,47 @@
-"use client";
-
+import { ABOUT_CONTENT } from "@/data/site";
 import { Reveal } from "../ui/Reveal";
 
 export function StatementSection() {
   return (
-    <section className="relative py-28 md:py-44 bg-[#090A0F] border-y border-white/10 overflow-hidden select-none">
-      {/* Background Subtle Gradient */}
-      <div 
-        aria-hidden="true" 
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-indigo-600/10 blur-[150px] rounded-full" 
-      />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <Reveal direction="up" delay={0.05}>
-          <div className="font-mono text-xs font-bold tracking-widest text-indigo-400 uppercase mb-8">
-            OUR CORE STATEMENT
+    <section className="relative py-20 md:py-28 bg-background overflow-hidden">
+      <div className="container-editorial">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b border-cream/12">
+          <div className="lg:col-span-7">
+            <Reveal direction="up" delay={0.02}>
+              <div className="eyebrow-label mb-3">The engineering standard</div>
+            </Reveal>
+            <Reveal direction="up" delay={0.07}>
+              <h2 className="condensed-display text-5xl sm:text-6xl md:text-7xl text-cream">
+                Built for speed.{" "}
+                <span className="text-accent">Engineered to convert.</span>
+              </h2>
+            </Reveal>
           </div>
-        </Reveal>
 
-        <Reveal direction="up" delay={0.15}>
-          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-white leading-[1.05] max-w-5xl mx-auto uppercase">
-            WE DON&apos;T JUST BUILD WEBSITES.
-            <span className="block mt-4 gradient-accent-text">
-              WE BUILD DIGITAL EXPERIENCES
-            </span>
-            THAT HELP BUSINESSES MOVE FORWARD.
-          </h2>
-        </Reveal>
+          <div className="lg:col-span-5">
+            <Reveal direction="up" delay={0.12}>
+              <p className="text-base text-muted leading-relaxed">
+                Every interface, database query, and animation frame is tuned to load fast, feel tactile, and move real product metrics.
+              </p>
+            </Reveal>
+          </div>
+        </div>
 
-        <Reveal direction="up" delay={0.25}>
-          <p className="mt-8 md:mt-12 text-muted text-base md:text-xl font-normal max-w-2xl mx-auto leading-relaxed">
-            Every detail is thoughtfully crafted to deliver high speed, stunning visual appeal, and real business growth.
-          </p>
-        </Reveal>
+        {/* Hytz-Style Condensed Metrics Strip */}
+        <div className="pt-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+          {ABOUT_CONTENT.metrics.map((metric, idx) => (
+            <Reveal key={metric.label} direction="up" delay={0.05 * idx}>
+              <div>
+                <div className="condensed-display text-4xl sm:text-5xl md:text-6xl text-cream">
+                  {metric.value}
+                </div>
+                <div className="mt-2 text-xs sm:text-sm text-muted font-medium">
+                  {metric.label}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

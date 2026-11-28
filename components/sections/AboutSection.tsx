@@ -1,73 +1,119 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { ABOUT_CONTENT } from "@/data/site";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../ui/Reveal";
-import { MagneticButton } from "../ui/MagneticButton";
 
 export function AboutSection() {
-  const pillars = [
-    { title: "DESIGN", desc: "Modern visual aesthetics, custom layouts, and clean typography tailored to your brand." },
-    { title: "PERFORMANCE", desc: "Ultra-fast website loading, smooth mobile experience, and reliable security." },
-    { title: "STRATEGY", desc: "Smart user flows and clear messaging designed to convert visitors into customers." },
-    { title: "EXPERIENCE", desc: "Engaging interactive details and motion graphics that leave a lasting impression." },
-  ];
-
   return (
-    <section id="about" className="relative py-24 md:py-36 bg-[#090A0F]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="about"
+      className="relative py-24 md:py-32 bg-elevated border-y border-cream/10"
+    >
+      <div className="container-editorial">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
           {/* Left Editorial Narrative */}
           <div className="lg:col-span-6">
             <SectionHeading
-              tag="ABOUT US"
-              title="A COLLECTIVE GROUP OF DEVELOPERS."
+              tag={ABOUT_CONTENT.eyebrow}
+              title={ABOUT_CONTENT.title}
+              highlight={ABOUT_CONTENT.highlight}
               className="mb-6"
             />
 
-            <Reveal direction="up" delay={0.2}>
-              <p className="text-base md:text-lg text-muted leading-relaxed mb-6 font-normal">
-                SangamX is a group of passionate developers & software engineers engineering high-performance websites, custom web applications, and mobile apps. We work transparently in ₹ Rupees (INR).
-              </p>
-              <p className="text-base md:text-lg text-muted leading-relaxed mb-8 font-normal">
-                You work directly with senior developers committed to turning your vision into a scalable product with fast communication and top-tier code quality.
-              </p>
+            <Reveal direction="up" delay={0.1}>
+              <div className="space-y-4 text-base md:text-lg text-muted leading-relaxed">
+                {ABOUT_CONTENT.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
             </Reveal>
 
-            <Reveal direction="up" delay={0.3}>
-              <MagneticButton dataCursor="ABOUT">
+            {/* Hytz-Style Pill Tags */}
+            <Reveal direction="up" delay={0.16}>
+              <div className="mt-7 flex flex-wrap gap-2.5">
+                {ABOUT_CONTENT.tags.map((tag, idx) => (
+                  <span
+                    key={tag}
+                    className={`rounded-pill px-4 py-1.5 text-xs font-bold tracking-tight ${
+                      idx === 1
+                        ? "bg-cream text-background"
+                        : "bg-accent text-[#120c07]"
+                    }`}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </Reveal>
+
+            {/* Direct Editorial Text Links */}
+            <Reveal direction="up" delay={0.22}>
+              <div className="mt-8 flex flex-wrap items-center gap-6">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-white/5 hover:bg-white/10 text-white border border-white/15 font-mono text-xs font-bold tracking-widest uppercase transition-colors"
+                  className="group inline-flex items-center gap-2 text-sm font-bold text-accent hover:text-accent-hover transition-colors"
                 >
-                  <span>START A PROJECT WITH US</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span>Start a conversation</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-250 group-hover:translate-x-1" />
                 </Link>
-              </MagneticButton>
+                <Link
+                  href="/feedback"
+                  className="group inline-flex items-center gap-2 text-sm font-bold text-cream/85 hover:text-cream transition-colors"
+                >
+                  <span>Read client feedback</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-250 group-hover:translate-x-1" />
+                </Link>
+              </div>
             </Reveal>
           </div>
 
-          {/* Right 4 Pillars Grid */}
+          {/* Right Collective Values Deck (2x2 Warm Tactile Cards) */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {pillars.map((pillar, idx) => (
-              <Reveal key={pillar.title} direction="up" delay={0.1 * (idx + 1)}>
-                <div className="p-6 rounded-2xl bg-[#12141C] border border-white/10 hover:border-indigo-500/40 transition-colors h-full flex flex-col justify-between">
+            {ABOUT_CONTENT.pillars.map((pillar, idx) => (
+              <Reveal key={pillar.number} direction="up" delay={0.06 * idx}>
+                <div
+                  className={`group flex h-full flex-col justify-between rounded-card p-6 border transition-all duration-350 ease-expo hover:-translate-y-1 ${
+                    idx === 1
+                      ? "bg-cream text-background border-cream"
+                      : "bg-background text-cream border-cream/12 hover:border-accent/60"
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <span
+                      className={`font-mono text-xs font-bold ${
+                        idx === 1 ? "text-accent" : "text-accent"
+                      }`}
+                    >
+                      {pillar.number}
+                    </span>
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        idx === 1 ? "bg-background/30" : "bg-accent/60"
+                      }`}
+                    />
+                  </div>
+
                   <div>
-                    <div className="font-mono text-[10px] text-indigo-400 font-bold tracking-widest mb-2">
-                      PILLAR 0{idx + 1}
-                    </div>
-                    <h3 className="font-display text-xl font-bold text-white mb-2">
+                    <h3
+                      className={`text-lg font-extrabold tracking-tight ${
+                        idx === 1 ? "text-background" : "text-cream"
+                      }`}
+                    >
                       {pillar.title}
                     </h3>
+                    <p
+                      className={`mt-2 text-xs leading-relaxed ${
+                        idx === 1 ? "text-background/75" : "text-muted"
+                      }`}
+                    >
+                      {pillar.desc}
+                    </p>
                   </div>
-                  <p className="font-sans text-xs text-muted leading-relaxed">
-                    {pillar.desc}
-                  </p>
                 </div>
               </Reveal>
             ))}
           </div>
-
         </div>
       </div>
     </section>

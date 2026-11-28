@@ -2,43 +2,71 @@ import { ProcessStep as ProcessStepType } from "@/lib/types";
 
 interface ProcessStepProps {
   step: ProcessStepType;
-  isLast?: boolean;
+  index: number;
 }
 
-export function ProcessStep({ step, isLast = false }: ProcessStepProps) {
+const stepHeights = [
+  "lg:min-h-[260px]",
+  "lg:min-h-[310px]",
+  "lg:min-h-[360px]",
+  "lg:min-h-[410px]",
+];
+
+export function ProcessStep({ step, index }: ProcessStepProps) {
+  const heightClass = stepHeights[index] || "lg:min-h-[300px]";
+
   return (
-    <div className="relative group flex flex-col justify-between p-8 rounded-2xl bg-[#12141C] border border-white/10 hover:border-indigo-500/40 transition-all duration-300 h-full">
+    <div
+      className={`group relative flex flex-col justify-between rounded-card bg-accent text-[#120c07] p-6 sm:p-7 transition-transform duration-350 ease-expo hover:-translate-y-1.5 ${heightClass}`}
+    >
+      {/* Top index + Hytz-inspired dashed rule & subtle wave */}
       <div>
-        {/* Phase Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
-          <span className="font-mono text-xs font-bold tracking-widest text-white uppercase bg-white/10 px-3 py-1 rounded-full border border-white/15">
-            PHASE · {step.title}
+        <div className="flex items-center justify-between">
+          <span className="font-mono text-xs font-bold tracking-widest">
+            {step.number}
+          </span>
+          <span className="font-mono text-[11px] font-semibold opacity-75">
+            {step.subtitle}
           </span>
         </div>
 
-        {/* Title & Subtitle */}
-        <h3 className="font-display text-2xl font-extrabold tracking-tight text-white group-hover:text-indigo-300 transition-colors">
-          {step.title}
-        </h3>
-        <p className="mt-1 font-mono text-xs text-white/50">
-          {step.subtitle}
-        </p>
+        <div className="my-4 border-t border-dashed border-[#120c07]/30" />
 
-        {/* Description */}
-        <p className="mt-4 font-sans text-sm text-muted leading-relaxed">
-          {step.description}
-        </p>
+        {/* Subtle scalloped divider SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 240 22"
+          className="w-full h-4 opacity-35 mb-4"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0 18 Q30 2 60 18 T120 18 T180 18 T240 18"
+            stroke="#120c07"
+            strokeWidth="1.5"
+          />
+        </svg>
       </div>
 
-      {/* Detail Items */}
-      <ul className="mt-6 pt-4 border-t border-white/5 space-y-2 font-mono text-[11px] text-white/70">
-        {step.details.map((detail, idx) => (
-          <li key={idx} className="flex items-start gap-2">
-            <span className="text-indigo-400 font-bold shrink-0">&gt;</span>
-            <span>{detail}</span>
-          </li>
-        ))}
-      </ul>
+      {/* Bottom Title + Description */}
+      <div className="mt-auto">
+        <h3 className="text-3xl sm:text-4xl font-light tracking-[-0.03em] text-[#120c07]">
+          {step.title}
+        </h3>
+
+        <p className="mt-3 text-sm font-medium leading-relaxed text-[#120c07]/85">
+          {step.description}
+        </p>
+
+        <ul className="mt-4 pt-3 border-t border-[#120c07]/15 space-y-1 font-mono text-[11px] font-semibold text-[#120c07]/80">
+          {step.details.map((detail) => (
+            <li key={detail} className="flex items-center gap-1.5">
+              <span>•</span>
+              <span>{detail}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
