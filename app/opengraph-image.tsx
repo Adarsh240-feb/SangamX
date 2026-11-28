@@ -33,6 +33,7 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
+              display: "flex",
               fontSize: 18,
               color: "#b9ad95",
               border: "1px solid rgba(253,246,220,0.2)",
@@ -47,18 +48,23 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
-              fontSize: 72,
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 68,
               fontWeight: 800,
-              lineHeight: 1.02,
+              lineHeight: 1.05,
               letterSpacing: "-0.03em",
-              maxWidth: 960,
+              maxWidth: 980,
             }}
           >
-            We build websites &amp;{" "}
-            <span style={{ color: "#e07a2f" }}>applications</span> that
-            transform brands.
+            <span>We build websites &amp;</span>
+            <div style={{ display: "flex", gap: 18 }}>
+              <span style={{ color: "#e07a2f" }}>applications</span>
+              <span>that</span>
+            </div>
+            <span>transform brands.</span>
           </div>
-          <div style={{ fontSize: 26, color: "#b9ad95", maxWidth: 820 }}>
+          <div style={{ display: "flex", fontSize: 26, color: "#b9ad95", maxWidth: 820 }}>
             Websites · Mobile Apps · Full-Stack SaaS · UI/UX Systems · Motion
           </div>
         </div>
