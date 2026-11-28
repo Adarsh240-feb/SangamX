@@ -1,52 +1,48 @@
-"use client";
-
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { SITE_CONFIG } from "@/data/site";
 import { Reveal } from "../ui/Reveal";
+import { PillButton } from "../ui/PillButton";
 import { MagneticButton } from "../ui/MagneticButton";
 
 export function CTA() {
   return (
-    <section className="relative py-28 md:py-44 bg-[#090A0F] overflow-hidden">
-      {/* Background Animated Gradient Glow */}
-      <div 
-        aria-hidden="true" 
-        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-gradient-to-t from-indigo-600/20 via-purple-600/15 to-transparent blur-[160px] rounded-full" 
-      />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <Reveal direction="up" delay={0.05}>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 font-mono text-xs font-bold text-white uppercase tracking-widest mb-8">
-            <span>LET&apos;S COLLABORATE</span>
+    <section className="relative py-24 md:py-32 bg-elevated border-t border-cream/10 overflow-hidden">
+      <div className="container-editorial">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <Reveal direction="up" delay={0.02}>
+              <div className="eyebrow-label mb-3">Start a project</div>
+            </Reveal>
+            <Reveal direction="up" delay={0.07}>
+              <h2 className="section-headline text-cream max-w-2xl">
+                Ready to build something{" "}
+                <span className="text-accent">unforgettable?</span>
+              </h2>
+            </Reveal>
           </div>
-        </Reveal>
 
-        <Reveal direction="up" delay={0.15}>
-          <h2 className="display-title font-black text-white uppercase tracking-tighter max-w-4xl mx-auto">
-            HAVE AN IDEA? <br />
-            <span className="gradient-accent-text">LET&apos;S BUILD IT.</span>
-          </h2>
-        </Reveal>
+          <div className="lg:col-span-5 flex flex-col items-start lg:items-end gap-3.5">
+            <Reveal direction="up" delay={0.12} width="fit-content">
+              <MagneticButton dataCursor="TALK">
+                <PillButton
+                  href="/contact"
+                  label="Start a conversation"
+                  variant="accent"
+                  icon="up-right"
+                  size="lg"
+                />
+              </MagneticButton>
+            </Reveal>
 
-        <Reveal direction="up" delay={0.25}>
-          <p className="mt-6 md:mt-8 text-base md:text-xl text-muted leading-relaxed max-w-xl mx-auto font-normal">
-            Tell us what you&apos;re building and let&apos;s turn the concept into an extraordinary digital experience.
-          </p>
-        </Reveal>
-
-        <Reveal direction="up" delay={0.35}>
-          <div className="mt-10 md:mt-12 flex justify-center">
-            <MagneticButton dataCursor="TALK">
-              <Link
-                href="/contact"
-                className="group px-9 py-5 rounded-full bg-white text-black hover:bg-indigo-400 hover:text-white font-mono text-sm font-extrabold tracking-widest uppercase transition-all duration-300 flex items-center gap-3 shadow-2xl shadow-white/10"
+            <Reveal direction="up" delay={0.16} width="fit-content">
+              <a
+                href={`mailto:${SITE_CONFIG.emails[0]}`}
+                className="inline-flex items-center rounded-pill bg-surface border border-cream/15 px-5 py-2.5 text-sm font-semibold text-cream/90 hover:border-accent/60 hover:text-cream transition-colors"
               >
-                <span>START A PROJECT</span>
-                <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </Link>
-            </MagneticButton>
+                {SITE_CONFIG.emails[0]}
+              </a>
+            </Reveal>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

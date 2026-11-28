@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -16,63 +15,97 @@ interface RevealProps {
 export function Reveal({
   children,
   width = "100%",
-  delay = 0.04,
+  delay = 0.03,
   duration = 0.55,
   direction = "up",
   scale = false,
   className = "",
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-40px" });
-  const shouldReduceMotion = useReducedMotion();
+  const [visible, setVisible] = useState(false);
 
-  if (shouldReduceMotion) {
-    return (
-      <div style={{ width }} className={className}>
-        {children}
-      </div>
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) {
+      setVisible(true);
+      return;
+    }
+
+    const checkPosition = () => {
+      const rect = el.getBoundingClientRect();
+      // Reveal if in viewport OR already scrolled past above the fold
+      if (rect.top <= window.innerHeight * 1.05) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkPosition()) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: "80px 0px 80px 0px", threshold: 0.01 }
     );
-  }
 
-  const getOffset = () => {
+    observer.observe(el);
+
+    const onScroll = () => {
+      if (checkPosition()) {
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const getHiddenTransform = () => {
+    const s = scale ? " scale(0.97)" : "";
     switch (direction) {
       case "up":
-        return { y: 24, x: 0 };
+        return `translate3d(0, 20px, 0)${s}`;
       case "down":
-        return { y: -24, x: 0 };
+        return `translate3d(0, -20px, 0)${s}`;
       case "left":
-        return { x: 24, y: 0 };
+        return `translate3d(20px, 0, 0)${s}`;
       case "right":
-        return { x: -24, y: 0 };
+        return `translate3d(-20px, 0, 0)${s}`;
       case "none":
-        return { x: 0, y: 0 };
+        return `translate3d(0, 0, 0)${s}`;
     }
   };
 
-  const offset = getOffset();
-
   return (
-    <div ref={ref} style={{ width }} className={className}>
-      <motion.div
-        initial={{
-          opacity: 0,
-          x: offset.x,
-          y: offset.y,
-          scale: scale ? 0.97 : 1,
-        }}
-        animate={
-          isInView
-            ? { opacity: 1, x: 0, y: 0, scale: 1 }
-            : { opacity: 0, x: offset.x, y: offset.y, scale: scale ? 0.97 : 1 }
-        }
-        transition={{
-          duration,
-          delay,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-      >
-        {children}
-      </motion.div>
+    <div
+      ref={ref}
+      style={{
+        width,
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translate3d(0, 0, 0) scale(1)" : getHiddenTransform(),
+        transition: `opacity ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
+        willChange: visible ? "auto" : "opacity, transform",
+      }}
+      className={className}
+    >
+      {children}
     </div>
   );
 }
