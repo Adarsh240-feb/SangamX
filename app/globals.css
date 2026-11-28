@@ -3,7 +3,18 @@
 @tailwind utilities;
 
 :root {
-  /* Warm Dark Espresso Palette (Hytz-inspired, SangamX-adapted) */
+  /* RGB Channel Tokens for Full Tailwind Alpha-Modifier Support */
+  --bg-base-rgb: 18 12 7;        /* #120c07 */
+  --bg-elevated-rgb: 31 21 11;   /* #1f150b */
+  --bg-card-rgb: 38 26 15;       /* #261a0f */
+  --bg-pill-rgb: 46 32 20;       /* #2e2014 */
+  --cream-rgb: 253 246 220;      /* #fdf6dc */
+  --muted-rgb: 185 173 149;      /* #b9ad95 */
+  --subtle-rgb: 156 143 120;     /* #9c8f78 */
+  --accent-rgb: 224 122 47;      /* #e07a2f */
+  --accent-hover-rgb: 238 140 68;/* #ee8c44 */
+
+  /* Convenience Variables */
   --bg-base: #120c07;
   --bg-elevated: #1f150b;
   --bg-card: #261a0f;
@@ -11,13 +22,9 @@
   --cream: #fdf6dc;
   --sand: #f3e9c6;
   --espresso: #1f150b;
-
-  /* Typography & Ink */
   --text-primary: #fdf6dc;
   --text-secondary: #b9ad95;
   --text-muted: #9c8f78;
-
-  /* Signature Accent: Molten Amber-Copper */
   --accent: #e07a2f;
   --accent-hover: #ee8c44;
   --accent-soft: rgba(224, 122, 47, 0.14);
@@ -29,7 +36,7 @@
   --radius-card: 20px;
   --radius-pill: 999px;
 
-  /* Layout Rhythm (aligned with Hytz 1280px container & responsive gutter) */
+  /* Layout Rhythm (1280px container & responsive gutter matching Hytz) */
   --container-max: 1280px;
   --gutter: clamp(20px, 5vw, 72px);
 

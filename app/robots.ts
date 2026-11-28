@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/private/",
     },
-    sitemap: "https://sangamx.com/sitemap.xml",
+    sitemap: "https://sangam-x.vercel.app/sitemap.xml",
   };
 }
