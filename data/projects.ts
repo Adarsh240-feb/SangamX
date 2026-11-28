@@ -19,7 +19,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     tagline: "Real-time fleet & warehouse telemetry at <50ms latency.",
     description:
-      "Placeholder case study — Enterprise warehouse and dispatch platform engineered with live inventory streams, automated routing, and a dark control room UI.",
+      "Sample case — Real-time warehouse telemetry, automated dispatch, and live inventory sync.",
     deliverables: [
       "Next.js App Router Platform",
       "WebSocket Telemetry Feed",
@@ -44,7 +44,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     tagline: "Transparent pilgrimage & boat reservations built for scale.",
     description:
-      "Placeholder case study — Warm cultural booking web app simplifying ritual packages, boat reservations, and curated Prayagraj heritage guides with ₹ INR checkout.",
+      "Sample case — Cultural booking portal for boat reservations, rituals, and ₹ INR checkout.",
     deliverables: [
       "Custom Booking Engine",
       "Razorpay / Stripe Checkout",
@@ -69,7 +69,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     tagline: "DevFest schedules, speaker lineups & instant RSVPs.",
     description:
-      "Placeholder case study — High-concurrency conference portal uniting regional developers, speaker tracks, and live event updates on Firebase and Next.js.",
+      "Sample case — Conference platform with speaker lineups, tracks, and instant RSVPs.",
     deliverables: [
       "Conference Web App",
       "Speaker & Track Explorer",
@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     tagline: "Offline-capable utility app shipped to 10,000+ Play Store users.",
     description:
-      "Placeholder case study — Lean React Native mobile client backed by cloud REST APIs, real-time sync, and low-memory performance across Android devices.",
+      "Sample case — Offline-resilient Android utility app with real-time cloud sync.",
     deliverables: [
       "Android Mobile App",
       "Cloud Sync Backend",
@@ -120,7 +120,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     tagline: "Instant turn-by-turn campus routing and building search.",
     description:
-      "Placeholder case study — Interactive geospatial campus directory enabling students and guests to search departments and navigate buildings effortlessly.",
+      "Sample case — Interactive geospatial campus directory with instant building search.",
     deliverables: [
       "Interactive Map UI",
       "Instant Route Search",
@@ -145,7 +145,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     tagline: "10,000+ student registrations & digital passes under peak load.",
     description:
-      "Placeholder case study — Flagship festival platform managing 40+ technical and cultural events with instant filtering, live schedules, and QR pass generation.",
+      "Sample case — High-concurrency fest portal powering 10,000+ registrations and QR passes.",
     deliverables: [
       "Fest Registration Portal",
       "Digital Pass Generator",

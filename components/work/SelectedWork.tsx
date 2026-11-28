@@ -15,7 +15,7 @@ export function SelectedWork() {
             tag="Selected work"
             title="Work that leaves"
             highlight="a mark."
-            description="Web platforms, SaaS products, and mobile apps engineered for speed and clarity. Sample entries are centralized in data/projects.ts."
+            description="Web apps, mobile builds, and SaaS platforms. Editable showcase in data/projects.ts."
             className="mb-0"
           />
           <div className="shrink-0">

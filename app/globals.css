@@ -107,9 +107,9 @@ body {
 
 /* Hytz-Inspired Editorial Typography Scale */
 .hero-headline {
-  font-size: clamp(2.5rem, 6.2vw, 5.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.038em;
+  font-size: clamp(2.15rem, 4.4vw, 4.15rem);
+  line-height: 1.04;
+  letter-spacing: -0.036em;
   font-weight: 800;
 }
 

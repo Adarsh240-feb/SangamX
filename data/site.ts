@@ -41,16 +41,16 @@ export const HERO_COPY = {
   line1: "We build websites &",
   highlightWord: "applications",
   line2: "that transform brands.",
-  subtitle:
-    "Senior engineers building fast web apps, SaaS products, and mobile experiences. Zero agency bloat. Code that ships and converts.",
+  subtitle: "Developer collective · Websites, apps & SaaS in ₹ INR",
   primaryCta: { label: "Explore work", href: "/#work" },
   secondaryCta: { label: "Our services", href: "/#services" },
   orbitalNodes: [
-    "Websites & Web Apps",
-    "Mobile Applications",
-    "Full-Stack SaaS",
-    "UI/UX Systems",
-    "Interactive Motion",
+    "Web & Apps",
+    "Mobile",
+    "SaaS",
+    "UI / UX",
+    "Motion",
+    "Cloud",
   ],
 };
 
@@ -59,30 +59,30 @@ export const ABOUT_CONTENT = {
   title: "Engineers first. Designers at heart.",
   highlight: "Built to ship.",
   paragraphs: [
-    "SangamX is a tight-knit collective of full-stack developers, UI engineers, and product builders—not a bloated marketing agency.",
-    "You work directly with the engineers writing your code. Transparent ₹ INR milestones, sub-second performance, and craft you can feel on every tap.",
+    "SangamX is a tight-knit developer collective—never a bloated agency.",
+    "Direct engineer access, transparent ₹ INR scopes, and sub-second craft.",
   ],
-  tags: ["Direct Engineer Access", "₹ INR Transparent Pricing", "90+ Lighthouse Target"],
+  tags: ["Direct Engineer Access", "₹ INR Pricing", "90+ Lighthouse"],
   pillars: [
     {
       number: "01",
       title: "Systems Over Templates",
-      desc: "Every layout, token, and API route is architected specifically for your product—never skinned from a generic theme.",
+      desc: "Custom layouts, tokens, and APIs built around your product.",
     },
     {
       number: "02",
       title: "Speed Is a Feature",
-      desc: "Sub-second page transitions, lean bundles, and clean Core Web Vitals baked in from commit one.",
+      desc: "Sub-second routes, lean bundles, and crisp Core Web Vitals.",
     },
     {
       number: "03",
       title: "Tactile Motion",
-      desc: "Intentional micro-interactions and scroll choreography that feel responsive without ever blocking usability.",
+      desc: "60fps scroll choreography with full reduced-motion support.",
     },
     {
       number: "04",
       title: "Built to Scale",
-      desc: "Strict TypeScript, clean schemas, and maintainable components your future team will actually enjoy owning.",
+      desc: "Strict TypeScript and clean schemas your team can own.",
     },
   ],
   metrics: [

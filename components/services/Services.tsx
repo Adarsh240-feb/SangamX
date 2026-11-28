@@ -11,7 +11,7 @@ export function Services() {
           tag="Our services · 01–05"
           title="Five disciplines,"
           highlight="one collective."
-          description="No bloated agency handoffs. Senior engineers and product designers taking you from architecture to production."
+          description="Five focused disciplines—direct from architecture to launch."
         />
 
         <div className="border-t border-cream/12">
