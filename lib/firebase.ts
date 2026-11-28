@@ -7,8 +7,7 @@ import {
   query,
   orderBy,
   serverTimestamp,
-  Firestore,
-  getDocs
+  Firestore
 } from "firebase/firestore";
 import { ContactSubmission, FeedbackSubmission } from "./types";
 
