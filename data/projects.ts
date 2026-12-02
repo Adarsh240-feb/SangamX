@@ -129,7 +129,7 @@ export const PROJECTS: Project[] = [
     technologies: ["React", "Next.js", "Leaflet", "Framer Motion"],
     tone: "amber",
     featured: true,
-    liveUrl: "https://uitmap.com/",
+    liveUrl: "https://uitmap.hridyesh.com/",
     stats: [
       { label: "Coverage", value: "100%" },
       { label: "Search", value: "Instant" },
